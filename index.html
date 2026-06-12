@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <title>10 Anos de Nós ♥</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Particle / Effects Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- =============================================
+       SPLASH SCREEN
+       ============================================= -->
+  <div id="screen-splash" class="screen active">
+    <div class="splash-content">
+      <span class="heart-beat">♥</span>
+      <h1 class="splash-title">10 Anos de Nós</h1>
+      <div class="loading-bar">
+        <div class="loading-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       HOME SCREEN
+       ============================================= -->
+  <div id="screen-home" class="screen">
+    <div class="home-content">
+      <div class="logo-area">
+        <div class="rings-icon">💍</div>
+        <h1>10 Anos de Nós</h1>
+        <p class="subtitle">
+          "Uma jornada através das memórias, desafios, vitórias e do amor que escolhemos viver todos os dias."
+        </p>
+      </div>
+
+      <div class="player-inputs">
+        <div class="input-group">
+          <label>Jogador 1</label>
+          <input type="text" id="player1-name" placeholder="Seu nome..." maxlength="20" value="Gabriel">
+        </div>
+        <div class="heart-divider">♥</div>
+        <div class="input-group">
+          <label>Jogador 2</label>
+          <input type="text" id="player2-name" placeholder="Seu amor..." maxlength="20" value="Laís">
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn-primary">
+        <span>Iniciar Nossa Jornada</span>
+        <div class="btn-glow"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- =============================================
+       MAIN MENU
+       ============================================= -->
+  <div id="screen-menu" class="screen">
+
+    <div class="menu-header">
+      <div class="player-names">
+        <span id="menu-p1-name">Gabriel</span>
+        <span class="heart-between">♥</span>
+        <span id="menu-p2-name">Laís</span>
+      </div>
+      <div class="score-display">
+        <span id="total-score">0</span> pts
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+      </div>
+      <span id="progress-text">0 / 210 perguntas</span>
+    </div>
+
+    <div class="menu-categories">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="menu-special-buttons">
+      <button id="btn-timeline" class="btn-special timeline-btn">
+        <span class="btn-icon">⏳</span>
+        <span>Nossa História — 10 Anos</span>
+      </button>
+      <button id="btn-gallery" class="btn-special gallery-btn">
+        <span class="btn-icon">📸</span>
+        <span>Galeria</span>
+      </button>
+      <button id="btn-achievements" class="btn-special achievement-btn">
+        <span class="btn-icon">🏆</span>
+        <span>Conquistas</span>
+      </button>
+    </div>
+
+    <div class="menu-bottom-row">
+      <button id="btn-special-card" class="btn-special">
+        <span class="btn-icon">💌</span>
+        <span>Carta Especial Aleatória</span>
+      </button>
+      <button id="btn-volume">🔊</button>
+    </div>
+
+  </div>
+
+  <!-- =============================================
+       QUESTION SCREEN
+       ============================================= -->
+  <div id="screen-question" class="screen">
+
+    <div class="question-header">
+      <button class="btn-back" onclick="game.showMenu()">←</button>
+      <div class="category-badge" id="question-category-badge">Nossa História</div>
+      <div class="question-score">+<span id="question-points">100</span></div>
+    </div>
+
+    <div class="card-container">
+      <div class="card" id="question-card">
+        <div class="card-front">
+          <div class="card-icon" id="question-icon">💑</div>
+          <div class="question-number" id="question-number">1 / 30</div>
+          <p class="question-text" id="question-text">Carregando pergunta...</p>
+          <span class="card-hint">Toque "Ver Desafio" para revelar</span>
+        </div>
+        <div class="card-back">
+          <div class="challenge-icon">⚡</div>
+          <h3>Desafio!</h3>
+          <p class="challenge-text" id="challenge-text">Desafio aqui...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-actions">
+      <button class="btn-action btn-skip" onclick="game.skipQuestion()">Pular</button>
+      <button class="btn-action btn-flip" id="btn-flip" onclick="game.flipCard()">Ver Desafio</button>
+      <button class="btn-action btn-complete" onclick="game.completeQuestion()" style="display:none">
+        Concluído ✓
+      </button>
+    </div>
+
+  </div>
+
+  <!-- =============================================
+       SPECIAL CARD SCREEN
+       ============================================= -->
+  <div id="screen-special-card" class="screen">
+    <div class="special-card-container">
+      <div class="special-card" id="special-card">
+        <div class="special-card-glow"></div>
+        <span class="special-card-icon" id="sc-icon">💌</span>
+        <h2 class="special-card-title" id="sc-title">Carta Especial</h2>
+        <p class="special-card-text" id="sc-text">Texto da carta...</p>
+        <div class="special-card-action" id="sc-action"></div>
+      </div>
+      <button class="btn-primary" onclick="game.closeSpecialCard()">Voltar ao Jogo ♥</button>
+    </div>
+  </div>
+
+  <!-- =============================================
+       TIMELINE SCREEN
+       ============================================= -->
+  <div id="screen-timeline" class="screen">
+    <div class="timeline-header">
+      <button class="btn-back" onclick="game.showMenu()">←</button>
+      <h2>Nossa História</h2>
+      <div class="timeline-years">10 anos</div>
+    </div>
+    <div class="timeline-container" id="timeline-container">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- =============================================
+       GALLERY SCREEN
+       ============================================= -->
+  <div id="screen-gallery" class="screen">
+    <div class="gallery-header">
+      <button class="btn-back" onclick="game.showMenu()">←</button>
+      <h2>Nossa Galeria</h2>
+    </div>
+    <div class="gallery-container" id="gallery-container">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- =============================================
+       ACHIEVEMENTS SCREEN
+       ============================================= -->
+  <div id="screen-achievements" class="screen">
+    <div class="achievements-header">
+      <button class="btn-back" onclick="game.showMenu()">←</button>
+      <h2>Conquistas</h2>
+    </div>
+    <div class="achievements-grid" id="achievements-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- =============================================
+       FINAL SCREEN
+       ============================================= -->
+  <div id="screen-final" class="screen">
+    <div class="final-content">
+      <div class="final-icon">💑</div>
+      <h1 id="final-title">10 Anos de Amor!</h1>
+      <p class="final-message" id="final-message"></p>
+
+      <div class="final-stats">
+        <div class="stat-card">
+          <div class="stat-value" id="final-score">0</div>
+          <div class="stat-label">Pontos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="final-questions">0</div>
+          <div class="stat-label">Perguntas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="final-achievements">0</div>
+          <div class="stat-label">Conquistas</div>
+        </div>
+      </div>
+
+      <div class="final-quote">
+        "Após 10 anos de histórias, desafios, lágrimas, vitórias, fé, milagres e amor, vocês continuam escolhendo um ao outro todos os dias. E essa é a maior vitória de todas."
+      </div>
+
+      <button class="btn-primary" onclick="game.restart()">Jogar Novamente ♥</button>
+    </div>
+  </div>
+
+  <!-- =============================================
+       ACHIEVEMENT TOAST
+       ============================================= -->
+  <div id="achievement-toast" class="achievement-toast">
+    <div class="toast-icon">🏆</div>
+    <div class="toast-content">
+      <div class="toast-title">Conquista Desbloqueada!</div>
+      <div class="toast-name" id="toast-achievement-name">—</div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/game.js"></script>
+
+</body>
+</html>

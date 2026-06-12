@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Política de Privacidade — Nexo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --card: #181818;
+      --border: #2a2a2a;
+      --orange: #ff4d00;
+      --orange-light: #ff6a2a;
+      --text: #e8e8e8;
+      --muted: #888;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(15,15,15,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--orange);
+      text-decoration: none;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2rem 3rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--orange);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    h1 span { color: var(--orange); }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* CONTENT */
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--orange);
+      border-radius: 2px 0 0 2px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+
+    p { color: #aaa; margin-bottom: 0.8rem; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      color: #aaa;
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    ul li { margin-bottom: 0.4rem; }
+
+    .highlight {
+      background: rgba(255, 77, 0, 0.08);
+      border: 1px solid rgba(255, 77, 0, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      color: #ccc;
+      font-size: 0.92rem;
+      margin-top: 0.8rem;
+    }
+
+    .date-bar {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 2rem 0 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer a { color: var(--orange); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Nexo</a>
+  <a href="/">← Voltar ao início</a>
+</nav>
+
+<section class="hero">
+  <span class="tag">+ Transparência</span>
+  <h1>Política de <span>Privacidade</span></h1>
+  <p class="subtitle">Última atualização: maio de 2026</p>
+</section>
+
+<div class="content">
+
+  <div class="section">
+    <h2>Quem somos</h2>
+    <p>O <strong>Nexo</strong> é um site de curadoria e recomendação de produtos. Nosso objetivo é ajudar você a encontrar as melhores ofertas disponíveis no mercado.</p>
+    <div class="highlight">
+      ⚠️ <strong>Aviso de afiliados:</strong> Este site contém links de afiliados. Quando você compra através dos nossos links, podemos receber uma comissão sem nenhum custo adicional para você.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Quais dados coletamos</h2>
+    <p>Coletamos apenas o mínimo necessário para o funcionamento do site:</p>
+    <ul>
+      <li>Dados de navegação (páginas visitadas, tempo de sessão)</li>
+      <li>Informações do dispositivo e navegador</li>
+      <li>Endereço IP (anonimizado)</li>
+      <li>Dados de cliques em links de afiliados</li>
+    </ul>
+    <p>Não coletamos dados pessoais como nome, e-mail ou CPF, a menos que você os forneça voluntariamente pelo formulário de contato.</p>
+  </div>
+
+  <div class="section">
+    <h2>Como usamos os dados</h2>
+    <p>Os dados coletados são usados exclusivamente para:</p>
+    <ul>
+      <li>Entender quais produtos são mais relevantes para os usuários</li>
+      <li>Melhorar a experiência de navegação no site</li>
+      <li>Mensurar o desempenho das páginas</li>
+      <li>Rastrear comissões de afiliados (via plataformas parceiras)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>Cookies</h2>
+    <p>Utilizamos cookies para melhorar sua experiência. Eles podem incluir:</p>
+    <ul>
+      <li><strong>Cookies essenciais:</strong> necessários para o funcionamento básico do site</li>
+      <li><strong>Cookies analíticos:</strong> para entender o comportamento de navegação (ex: Google Analytics)</li>
+      <li><strong>Cookies de afiliados:</strong> utilizados pelos programas de afiliados para rastrear comissões</li>
+    </ul>
+    <p>Você pode desativar cookies nas configurações do seu navegador, mas isso pode afetar algumas funcionalidades do site.</p>
+  </div>
+
+  <div class="section">
+    <h2>Compartilhamento de dados</h2>
+    <p>Não vendemos nem alugamos seus dados para terceiros. Podemos compartilhar informações com:</p>
+    <ul>
+      <li>Plataformas de análise (Google Analytics)</li>
+      <li>Plataformas de afiliados (Amazon, Hotmart, Magalu, etc.)</li>
+      <li>Ferramentas de publicidade (Google Ads)</li>
+    </ul>
+    <p>Todas essas plataformas possuem suas próprias políticas de privacidade.</p>
+  </div>
+
+  <div class="section">
+    <h2>Seus direitos (LGPD)</h2>
+    <p>De acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), você tem direito a:</p>
+    <ul>
+      <li>Acessar os dados que temos sobre você</li>
+      <li>Solicitar a correção de dados incorretos</li>
+      <li>Solicitar a exclusão dos seus dados</li>
+      <li>Revogar seu consentimento a qualquer momento</li>
+    </ul>
+    <p>Para exercer esses direitos, entre em contato através da nossa página de <a href="/contato" style="color: var(--orange);">Contato</a>.</p>
+  </div>
+
+  <div class="section">
+    <h2>Links externos</h2>
+    <p>Nosso site contém links para sites de terceiros (lojas, plataformas de afiliados). Não somos responsáveis pelas práticas de privacidade desses sites. Recomendamos que você leia as políticas de privacidade de cada plataforma antes de realizar qualquer compra.</p>
+  </div>
+
+  <div class="section">
+    <h2>Alterações nesta política</h2>
+    <p>Podemos atualizar esta Política de Privacidade periodicamente. Quando isso acontecer, atualizaremos a data no topo desta página. Recomendamos que você a revise ocasionalmente.</p>
+  </div>
+
+  <p class="date-bar">Política vigente desde maio de 2026 · Nexo</p>
+</div>
+
+<footer>
+  <p>© 2026 Nexo · <a href="/">Início</a> · <a href="/contato">Contato</a></p>
+</footer>
+
+</body>
+</html>
